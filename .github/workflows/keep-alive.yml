@@ -1,0 +1,19 @@
+name: Keep Alive
+
+on:
+  schedule:
+    - cron: "0 12 */5 * *"
+  workflow_dispatch:
+
+jobs:
+  ping-health:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ping application health endpoint
+        run: |
+          if [ -z "${{ secrets.APP_HEALTH_URL }}" ]; then
+            echo "APP_HEALTH_URL secret is not configured; skipping ping."
+            exit 0
+          fi
+          curl --fail --silent --show-error "${{ secrets.APP_HEALTH_URL }}"
