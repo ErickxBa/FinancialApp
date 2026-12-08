@@ -72,8 +72,13 @@ export function BottomNav({ onQuickExpenseClick }: BottomNavProps) {
         </Link>
 
         <Link
-          href="/#reportes"
-          className="flex flex-col items-center gap-1 py-1 text-[11px] font-medium text-ink-muted hover:text-ink"
+          href="/reports"
+          className={cn(
+            "flex flex-col items-center gap-1 py-1 text-[11px] font-medium",
+            pathname === "/reports"
+              ? "text-brand"
+              : "text-ink-muted hover:text-ink"
+          )}
         >
           <FileBarChart2 className="h-5 w-5" />
           <span>Reportes</span>

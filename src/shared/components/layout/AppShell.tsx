@@ -5,6 +5,7 @@ import { Lock, LogOut, Plus } from "lucide-react";
 import { DesktopSidebar } from "@/shared/components/layout/DesktopSidebar";
 import { BottomNav } from "@/shared/components/layout/BottomNav";
 import { ThemeToggle } from "@/shared/components/layout/ThemeToggle";
+import { PrivacyToggle } from "@/shared/components/layout/PrivacyToggle";
 
 interface AppShellProps {
   children: ReactNode;
@@ -45,6 +46,12 @@ export function AppShell({
           </div>
 
           <div className="flex items-center gap-2">
+            <div className="hidden md:block">
+              <PrivacyToggle />
+            </div>
+            <div className="md:hidden">
+              <PrivacyToggle compact />
+            </div>
             {onQuickExpenseClick ? (
               <button
                 type="button"

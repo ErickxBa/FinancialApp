@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/shared/components/ui/Button";
 import { Card } from "@/shared/components/ui/Card";
-import { formatCurrency } from "@/shared/utils/currency";
+import { usePrivacyMode } from "@/shared/hooks/usePrivacyMode";
 import { useAccounts } from "@/features/accounts/hooks/useAccounts";
 import { summarizeAccountBalances } from "@/features/accounts/utils/accountMath";
 import { AccountCard } from "@/features/accounts/components/AccountCard";
@@ -33,6 +33,7 @@ export function AccountsWorkspace({
   userId,
   supabaseConfigured,
 }: AccountsWorkspaceProps) {
+  const { formatMoney } = usePrivacyMode();
   const {
     accounts,
     recentActivity,
@@ -96,8 +97,8 @@ export function AccountsWorkspace({
     const result = await executeTransfer(input);
     setFeedbackMessage(
       result.feeAmount > 0
-        ? `Transferencia de ${formatCurrency(result.amount)} completada (comisión interbancaria: ${formatCurrency(result.feeAmount)}).`
-        : `Transferencia de ${formatCurrency(result.amount)} completada sin comisión ($0.00).`
+        ? `Transferencia de ${formatMoney(result.amount)} completada (comisión interbancaria: ${formatMoney(result.feeAmount)}).`
+        : `Transferencia de ${formatMoney(result.amount)} completada sin comisión (${formatMoney(0)}).`
     );
   }
 
@@ -109,7 +110,7 @@ export function AccountsWorkspace({
     }
     const sign = result.delta > 0 ? "+" : "";
     setFeedbackMessage(
-      `Saldo cuadrado con ajuste de ${sign}${formatCurrency(result.delta)} en "Ajuste de conciliación".`
+      `Saldo cuadrado con ajuste de ${sign}${formatMoney(result.delta)} en "Ajuste de conciliación".`
     );
   }
 
@@ -193,7 +194,7 @@ export function AccountsWorkspace({
             Liquidez operable
           </p>
           <p className="tabular-nums mt-1.5 text-2xl font-bold text-brand">
-            {formatCurrency(summary.operableLiquidity)}
+            {formatMoney(summary.operableLiquidity)}
           </p>
           <p className="mt-1 text-xs text-ink-muted">
             Bancos, Deuna! y efectivo
@@ -205,7 +206,7 @@ export function AccountsWorkspace({
             Bóveda de inversión
           </p>
           <p className="tabular-nums mt-1.5 text-2xl font-bold text-growth">
-            {formatCurrency(summary.investmentTotal)}
+            {formatMoney(summary.investmentTotal)}
           </p>
           <p className="mt-1 text-xs text-ink-muted">
             Capital separado de gasto
@@ -217,7 +218,7 @@ export function AccountsWorkspace({
             Ahorro congelado
           </p>
           <p className="tabular-nums mt-1.5 text-2xl font-bold text-vault">
-            {formatCurrency(summary.frozenTotal)}
+            {formatMoney(summary.frozenTotal)}
           </p>
           <p className="mt-1 text-xs text-ink-muted">
             Fondo familiar no operable
@@ -229,7 +230,7 @@ export function AccountsWorkspace({
             Patrimonio en cuentas
           </p>
           <p className="tabular-nums mt-1.5 text-2xl font-bold text-ink">
-            {formatCurrency(summary.netWorthTotal)}
+            {formatMoney(summary.netWorthTotal)}
           </p>
           <p className="mt-1 text-xs text-ink-muted">
             {accounts.length} cuentas activas
@@ -313,7 +314,7 @@ export function AccountsWorkspace({
                   <div className="flex items-center gap-3">
                     {item.feeAmount > 0 ? (
                       <span className="tabular-nums rounded-md bg-danger/10 px-2 py-0.5 font-medium text-danger">
-                        Comisión {formatCurrency(item.feeAmount)}
+                        Comisión {formatMoney(item.feeAmount)}
                       </span>
                     ) : null}
                     <span
@@ -326,7 +327,7 @@ export function AccountsWorkspace({
                       }`}
                     >
                       {isAdjustment && item.amount > 0 ? "+" : ""}
-                      {formatCurrency(item.amount)}
+                      {formatMoney(item.amount)}
                     </span>
                   </div>
                 </div>

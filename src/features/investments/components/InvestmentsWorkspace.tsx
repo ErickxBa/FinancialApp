@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/shared/components/ui/Button";
 import { Card } from "@/shared/components/ui/Card";
-import { formatCurrency } from "@/shared/utils/currency";
+import { usePrivacyMode } from "@/shared/hooks/usePrivacyMode";
 import { useInvestments } from "@/features/investments/hooks/useInvestments";
 import { separateNetWorthBuckets } from "@/features/investments/utils/investmentMath";
 import { FrozenVaultSection } from "@/features/investments/components/FrozenVaultSection";
@@ -34,6 +34,7 @@ export function InvestmentsWorkspace({
   userId,
   supabaseConfigured,
 }: InvestmentsWorkspaceProps) {
+  const { formatMoney } = usePrivacyMode();
   const {
     investments,
     accounts,
@@ -144,7 +145,7 @@ export function InvestmentsWorkspace({
             Liquidez operable
           </p>
           <p className="tabular-nums mt-1.5 text-2xl font-bold text-brand">
-            {formatCurrency(separation.operableLiquidity)}
+            {formatMoney(separation.operableLiquidity)}
           </p>
           <p className="mt-1 text-xs text-ink-muted">
             Disponible para gasto mensual
@@ -156,7 +157,7 @@ export function InvestmentsWorkspace({
             Ahorro familiar congelado
           </p>
           <p className="tabular-nums mt-1.5 text-2xl font-bold text-vault">
-            {formatCurrency(separation.frozenSavings)}
+            {formatMoney(separation.frozenSavings)}
           </p>
           <p className="mt-1 text-xs text-ink-muted">
             0% interés · Capital no líquido
@@ -168,10 +169,10 @@ export function InvestmentsWorkspace({
             Capital invertido activo
           </p>
           <p className="tabular-nums mt-1.5 text-2xl font-bold text-growth">
-            {formatCurrency(separation.totalInvestedWealth)}
+            {formatMoney(separation.totalInvestedWealth)}
           </p>
           <p className="tabular-nums mt-1 text-xs text-ink-muted">
-            Retorno proyectado: +{formatCurrency(separation.activePortfolioProjectedReturn)}
+            Retorno proyectado: +{formatMoney(separation.activePortfolioProjectedReturn)}
           </p>
         </Card>
 
@@ -180,10 +181,10 @@ export function InvestmentsWorkspace({
             Patrimonio total consolidado
           </p>
           <p className="tabular-nums mt-1.5 text-2xl font-bold text-ink">
-            {formatCurrency(separation.totalNetWorth)}
+            {formatMoney(separation.totalNetWorth)}
           </p>
           <p className="tabular-nums mt-1 text-xs text-ink-muted">
-            Meta mensual: {formatCurrency(monthlyInvestmentTarget)} inversión
+            Meta mensual: {formatMoney(monthlyInvestmentTarget)} inversión
           </p>
         </Card>
       </div>
@@ -202,10 +203,10 @@ export function InvestmentsWorkspace({
             <TrendingUp className="h-5 w-5 text-growth" />
             <div>
               <h2 className="text-base font-bold text-ink">
-                Portafolio de inversión ({formatCurrency(monthlyInvestmentTarget)}/mes)
+                Portafolio de inversión ({formatMoney(monthlyInvestmentTarget)}/mes)
               </h2>
               <p className="text-xs text-ink-muted">
-                Distribución recomendada: {formatCurrency(INVESTMENT_MONTHLY_SPLIT.emergencyLiquidMonthly)} Fondo de Emergencia Líquido + {formatCurrency(INVESTMENT_MONTHLY_SPLIT.growthAssetsMonthly)} Activos de Crecimiento.
+                Distribución recomendada: {formatMoney(INVESTMENT_MONTHLY_SPLIT.emergencyLiquidMonthly)} Fondo de Emergencia Líquido + {formatMoney(INVESTMENT_MONTHLY_SPLIT.growthAssetsMonthly)} Activos de Crecimiento.
               </p>
             </div>
           </div>
@@ -256,7 +257,7 @@ export function InvestmentsWorkspace({
                   <div>
                     <p className="text-[11px] text-ink-muted">Capital</p>
                     <p className="tabular-nums font-bold text-ink">
-                      {formatCurrency(item.principalInvested)}
+                      {formatMoney(item.principalInvested)}
                     </p>
                   </div>
                   <div>
@@ -268,7 +269,7 @@ export function InvestmentsWorkspace({
                   <div>
                     <p className="text-[11px] text-ink-muted">Proyectado</p>
                     <p className="tabular-nums font-bold text-growth">
-                      +{formatCurrency(item.projectedReturn)}
+                      +{formatMoney(item.projectedReturn)}
                     </p>
                   </div>
                 </div>

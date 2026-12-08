@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/shared/components/ui/Button";
 import { Card } from "@/shared/components/ui/Card";
-import { formatCurrency } from "@/shared/utils/currency";
+import { usePrivacyMode } from "@/shared/hooks/usePrivacyMode";
 import { useLoans } from "@/features/loans/hooks/useLoans";
 import { summarizeLoans } from "@/features/loans/utils/loanMath";
 import { CreateLoanModal } from "@/features/loans/components/CreateLoanModal";
@@ -32,6 +32,7 @@ export function LoansWorkspace({
   userId,
   supabaseConfigured,
 }: LoansWorkspaceProps) {
+  const { formatMoney } = usePrivacyMode();
   const {
     loans,
     accounts,
@@ -66,14 +67,14 @@ export function LoansWorkspace({
   async function handleCreateLoan(input: CreateLoanFormInput) {
     await createLoan(input);
     setFeedbackMessage(
-      `Préstamo de ${formatCurrency(input.principalAmount)} a ${input.borrowerName} registrado en Dinero Prestado por Cobrar.`
+      `Préstamo de ${formatMoney(input.principalAmount)} a ${input.borrowerName} registrado en Dinero Prestado por Cobrar.`
     );
   }
 
   async function handleRecordRepayment(input: RepayLoanFormInput) {
     await recordRepayment(input);
     setFeedbackMessage(
-      `Abono de ${formatCurrency(input.repaymentAmount)} acreditado correctamente.`
+      `Abono de ${formatMoney(input.repaymentAmount)} acreditado correctamente.`
     );
   }
 
@@ -142,7 +143,7 @@ export function LoansWorkspace({
             Dinero Prestado por Cobrar
           </p>
           <p className="tabular-nums mt-1.5 text-2xl font-extrabold text-vault">
-            {formatCurrency(summary.totalReceivableBalance)}
+            {formatMoney(summary.totalReceivableBalance)}
           </p>
           <p className="mt-1 text-xs text-ink-muted">
             Activo por cobrar ({summary.activeOrPartialCount} pendientes) — separado de tu efectivo líquido
@@ -154,7 +155,7 @@ export function LoansWorkspace({
             Capital recuperado
           </p>
           <p className="tabular-nums mt-1.5 text-2xl font-bold text-growth">
-            {formatCurrency(summary.totalRecoveredAmount)}
+            {formatMoney(summary.totalRecoveredAmount)}
           </p>
           <p className="mt-1 text-xs text-ink-muted">
             {summary.paidCount} préstamos saldados totalmente
@@ -166,7 +167,7 @@ export function LoansWorkspace({
             Total prestado histórico
           </p>
           <p className="tabular-nums mt-1.5 text-2xl font-bold text-ink">
-            {formatCurrency(summary.totalPrincipalLent)}
+            {formatMoney(summary.totalPrincipalLent)}
           </p>
           <p className="mt-1 text-xs text-ink-muted">
             {loans.length} préstamos registrados

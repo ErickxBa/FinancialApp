@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Plus, Trash2, Zap } from "lucide-react";
 import { Card } from "@/shared/components/ui/Card";
 import { Button } from "@/shared/components/ui/Button";
-import { formatCurrency } from "@/shared/utils/currency";
+import { usePrivacyMode } from "@/shared/hooks/usePrivacyMode";
 import type { Account } from "@/features/accounts/types";
 import type { BudgetCategory } from "@/features/budget/types";
 import { ShortcutIcon } from "@/features/transactions/components/ShortcutIcon";
@@ -31,6 +31,7 @@ export function QuickShortcutsGrid({
   onCreateShortcut,
   onDeleteShortcut,
 }: QuickShortcutsGridProps) {
+  const { formatMoney } = usePrivacyMode();
   const [createOpen, setCreateOpen] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -136,7 +137,7 @@ export function QuickShortcutsGrid({
                     </p>
                   </div>
                   <span className="tabular-nums shrink-0 rounded-lg bg-surface px-2.5 py-1 text-xs font-bold text-danger border border-surface-border">
-                    {formatCurrency(shortcut.amount)}
+                    {formatMoney(shortcut.amount)}
                   </span>
                 </button>
 

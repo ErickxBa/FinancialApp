@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { ThemeProvider } from "@/shared/hooks/useTheme";
+import { PrivacyProvider } from "@/shared/hooks/usePrivacyMode";
 import { ServiceWorkerRegistrar } from "@/shared/components/pwa/ServiceWorkerRegistrar";
 import "./globals.css";
 
@@ -28,8 +29,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="es" suppressHydrationWarning>
       <body className="min-h-screen bg-canvas font-sans text-ink antialiased">
         <ThemeProvider>
-          <ServiceWorkerRegistrar />
-          {children}
+          <PrivacyProvider>
+            <ServiceWorkerRegistrar />
+            {children}
+          </PrivacyProvider>
         </ThemeProvider>
       </body>
     </html>

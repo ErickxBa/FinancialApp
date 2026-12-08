@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Calculator } from "lucide-react";
 import { Card } from "@/shared/components/ui/Card";
 import { Input } from "@/shared/components/ui/Input";
-import { formatCurrency } from "@/shared/utils/currency";
+import { usePrivacyMode } from "@/shared/hooks/usePrivacyMode";
 import { computeStandardHorizonProjections } from "@/features/investments/utils/investmentMath";
 import { INVESTMENT_MONTHLY_SPLIT } from "@/features/investments/types";
 
@@ -17,6 +17,7 @@ export function CompoundSimulatorCard({
   defaultInitialPrincipal,
   defaultMonthlyContribution = INVESTMENT_MONTHLY_SPLIT.totalMonthlyTarget,
 }: CompoundSimulatorCardProps) {
+  const { formatMoney } = usePrivacyMode();
   const [initialPrincipalRaw, setInitialPrincipalRaw] = useState(
     defaultInitialPrincipal.toFixed(2)
   );
@@ -136,7 +137,7 @@ export function CompoundSimulatorCard({
                 {label}
               </p>
               <p className="tabular-nums mt-1 text-2xl font-extrabold text-ink">
-                {formatCurrency(data.finalBalance)}
+                {formatMoney(data.finalBalance)}
               </p>
 
               <div className="mt-3 flex h-2.5 w-full overflow-hidden rounded-full bg-surface-border/40">
@@ -159,7 +160,7 @@ export function CompoundSimulatorCard({
                     Aportado
                   </span>
                   <span className="tabular-nums font-semibold text-ink">
-                    {formatCurrency(data.totalContributed)}
+                    {formatMoney(data.totalContributed)}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
@@ -168,7 +169,7 @@ export function CompoundSimulatorCard({
                     Interés ganado
                   </span>
                   <span className="tabular-nums font-bold text-growth">
-                    +{formatCurrency(data.totalInterestEarned)}
+                    +{formatMoney(data.totalInterestEarned)}
                   </span>
                 </div>
               </div>

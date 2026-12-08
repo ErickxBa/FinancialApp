@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/shared/components/ui/Button";
 import { Card } from "@/shared/components/ui/Card";
-import { formatCurrency } from "@/shared/utils/currency";
+import { usePrivacyMode } from "@/shared/hooks/usePrivacyMode";
 import type { Account } from "@/features/accounts/types";
 import type { BudgetCategory } from "@/features/budget/types";
 import { useReminders } from "@/features/budget/hooks/useReminders";
@@ -49,6 +49,7 @@ export function RecurringRemindersSection({
   categories,
   accounts,
 }: RecurringRemindersSectionProps) {
+  const { formatMoney } = usePrivacyMode();
   const {
     reminders,
     loading,
@@ -90,7 +91,7 @@ export function RecurringRemindersSection({
     try {
       const nextDueDate = await markReminderAsPaid(reminder);
       setActionMessage(
-        `Pago de ${reminder.title} (${formatCurrency(
+        `Pago de ${reminder.title} (${formatMoney(
           reminder.amount
         )}) registrado. Próximo vencimiento: ${nextDueDate}.`
       );
@@ -120,8 +121,8 @@ export function RecurringRemindersSection({
             <h2 className="text-sm font-bold text-ink">
               Recordatorios de pagos fijos
             </h2>
-            <p className="text-xs text-ink-muted">
-              Servicios básicos ($60.00), suscripciones ($15.00) y compromisos recurrentes.
+            <p className="tabular-nums text-xs text-ink-muted">
+              Servicios básicos ({formatMoney(60)}), suscripciones ({formatMoney(15)}) y compromisos recurrentes.
             </p>
           </div>
         </div>
@@ -197,7 +198,7 @@ export function RecurringRemindersSection({
                   </div>
 
                   <span className="tabular-nums text-base font-extrabold text-ink">
-                    {formatCurrency(reminder.amount)}
+                    {formatMoney(reminder.amount)}
                   </span>
                 </div>
 

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, Lock } from "lucide-react";
 import { Card } from "@/shared/components/ui/Card";
-import { formatCurrency } from "@/shared/utils/currency";
+import { usePrivacyMode } from "@/shared/hooks/usePrivacyMode";
 import type { Account } from "@/features/accounts/types";
 import { roundCurrency } from "@/shared/utils/math";
 
@@ -18,6 +18,7 @@ export function FrozenVaultSection({
   frozenBalance,
   monthlyFrozenTarget,
 }: FrozenVaultSectionProps) {
+  const { formatMoney } = usePrivacyMode();
   const frozenAccounts = accounts.filter(
     (acc) => !acc.isArchived && acc.accountType === "FROZEN_SAVINGS"
   );
@@ -40,7 +41,7 @@ export function FrozenVaultSection({
               </span>
             </div>
             <p className="mt-1 text-xs text-ink-muted">
-              Ahorro familiar aislado de tu liquidez operable ({formatCurrency(monthlyFrozenTarget)}/mes). No se mezcla con tu límite diario de gasto ni con tu portafolio activo.
+              Ahorro familiar aislado de tu liquidez operable ({formatMoney(monthlyFrozenTarget)}/mes). No se mezcla con tu límite diario de gasto ni con tu portafolio activo.
             </p>
           </div>
         </div>
@@ -50,10 +51,10 @@ export function FrozenVaultSection({
             Saldo congelado acumulado
           </span>
           <span className="tabular-nums text-2xl font-bold text-vault">
-            {formatCurrency(frozenBalance)}
+            {formatMoney(frozenBalance)}
           </span>
           <span className="tabular-nums text-[11px] text-ink-muted">
-            Acumulación anual proyectada: {formatCurrency(annualLinearProjection)}
+            Acumulación anual proyectada: {formatMoney(annualLinearProjection)}
           </span>
         </div>
       </div>
@@ -66,7 +67,7 @@ export function FrozenVaultSection({
                 key={acc.id}
                 className="tabular-nums rounded-lg border border-vault/30 bg-surface px-2.5 py-1 text-xs font-medium text-ink"
               >
-                {acc.name} ({acc.institution}): {formatCurrency(acc.balance)}
+                {acc.name} ({acc.institution}): {formatMoney(acc.balance)}
               </span>
             ))}
           </div>

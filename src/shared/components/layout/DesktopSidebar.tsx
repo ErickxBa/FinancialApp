@@ -28,7 +28,7 @@ const NAV_ITEMS = [
   { href: "/accounts", label: "Cuentas", icon: Wallet, badge: null },
   { href: "/investments", label: "Inversiones", icon: TrendingUp, badge: null },
   { href: "/loans", label: "Préstamos", icon: HandCoins, badge: null },
-  { href: "/#reportes", label: "Reportes", icon: FileBarChart2, badge: "HU-07" },
+  { href: "/reports", label: "Reportes", icon: FileBarChart2, badge: null },
 ] as const;
 
 export function DesktopSidebar({

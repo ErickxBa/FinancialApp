@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/shared/components/ui/Button";
 import { Card } from "@/shared/components/ui/Card";
-import { formatCurrency } from "@/shared/utils/currency";
+import { usePrivacyMode } from "@/shared/hooks/usePrivacyMode";
 import { clamp } from "@/shared/utils/math";
 import { useBudgetDashboard } from "@/features/budget/hooks/useBudgetDashboard";
 import { RecurringRemindersSection } from "@/features/budget/components/RecurringRemindersSection";
@@ -46,6 +46,7 @@ export function BudgetDashboard({
   supabaseConfigured,
 }: BudgetDashboardProps) {
   const { openModal, openScanner } = useQuickExpense();
+  const { formatMoney } = usePrivacyMode();
   const {
     loading,
     errorMessage,
@@ -143,11 +144,11 @@ export function BudgetDashboard({
               summary.remainingOperableBalance > 0 ? "text-brand" : "text-danger"
             }`}
           >
-            {formatCurrency(summary.remainingOperableBalance)}
+            {formatMoney(summary.remainingOperableBalance)}
           </p>
           <p className="tabular-nums mt-1 text-xs text-ink-muted">
-            Base {formatCurrency(summary.operableBudgetBase)} · Gastado{" "}
-            {formatCurrency(summary.operableSpent)}
+            Base {formatMoney(summary.operableBudgetBase)} · Gastado{" "}
+            {formatMoney(summary.operableSpent)}
           </p>
         </Card>
 
@@ -159,7 +160,7 @@ export function BudgetDashboard({
             <Wallet className="h-4 w-4 text-ink-muted" />
           </div>
           <p className="tabular-nums mt-2 text-2xl font-bold text-ink">
-            {formatCurrency(summary.monthlyIncome)}
+            {formatMoney(summary.monthlyIncome)}
           </p>
           <p className="mt-1 text-xs text-ink-muted">
             Acreditación día 1 de cada mes
@@ -174,10 +175,10 @@ export function BudgetDashboard({
             <TrendingUp className="h-4 w-4 text-growth" />
           </div>
           <p className="tabular-nums mt-2 text-2xl font-bold text-growth">
-            {formatCurrency(summary.investmentAllocation)}
+            {formatMoney(summary.investmentAllocation)}
           </p>
-          <p className="mt-1 text-xs text-ink-muted">
-            $80 emergencia + $120 crecimiento
+          <p className="tabular-nums mt-1 text-xs text-ink-muted">
+            {formatMoney(80)} emergencia + {formatMoney(120)} crecimiento
           </p>
         </Card>
 
@@ -189,10 +190,10 @@ export function BudgetDashboard({
             <Lock className="h-4 w-4 text-vault" />
           </div>
           <p className="tabular-nums mt-2 text-2xl font-bold text-vault">
-            {formatCurrency(summary.committedOutflows)}
+            {formatMoney(summary.committedOutflows)}
           </p>
-          <p className="mt-1 text-xs text-ink-muted">
-            $60 servicios + $15 suscripciones + $10 familiar
+          <p className="tabular-nums mt-1 text-xs text-ink-muted">
+            {formatMoney(60)} servicios + {formatMoney(15)} suscripciones + {formatMoney(10)} familiar
           </p>
         </Card>
       </div>
@@ -222,7 +223,7 @@ export function BudgetDashboard({
 
           <div className="flex items-baseline gap-2">
             <span className="tabular-nums text-3xl font-extrabold text-brand">
-              {formatCurrency(burnRate.dailySafeLimit)}
+              {formatMoney(burnRate.dailySafeLimit)}
             </span>
             <span className="text-xs font-medium text-ink-muted">/ día seguro</span>
           </div>
@@ -268,7 +269,7 @@ export function BudgetDashboard({
         </div>
 
         <p className="tabular-nums mt-3 text-[11px] text-ink-muted">
-          Referencia base inicial: {formatCurrency(burnRate.baselineDailyLimit)}/día.
+          Referencia base inicial: {formatMoney(burnRate.baselineDailyLimit)}/día.
           Si gastas menos hoy, tu límite seguro de mañana aumenta automáticamente.
         </p>
       </Card>
@@ -316,8 +317,8 @@ export function BudgetDashboard({
                         item.isOverBudget ? "text-danger" : "text-ink-muted"
                       }`}
                     >
-                      {formatCurrency(item.spent)} /{" "}
-                      {formatCurrency(item.category.monthlyBudget)}
+                      {formatMoney(item.spent)} /{" "}
+                      {formatMoney(item.category.monthlyBudget)}
                     </span>
                   </div>
                   <div className="h-2 w-full overflow-hidden rounded-full bg-canvas">
@@ -366,7 +367,7 @@ export function BudgetDashboard({
                       </p>
                     </div>
                     <span className="tabular-nums shrink-0 font-bold text-danger">
-                      -{formatCurrency(tx.amount)}
+                      -{formatMoney(tx.amount)}
                     </span>
                   </div>
                 );

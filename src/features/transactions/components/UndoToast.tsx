@@ -1,10 +1,11 @@
 "use client";
 
 import { RotateCcw, CheckCircle2, X } from "lucide-react";
-import { formatCurrency } from "@/shared/utils/currency";
+import { usePrivacyMode } from "@/shared/hooks/usePrivacyMode";
 import { useQuickExpense } from "@/features/transactions/hooks/useQuickExpenseContext";
 
 export function UndoToast() {
+  const { formatMoney } = usePrivacyMode();
   const {
     activeUndo,
     undoSecondsLeft,
@@ -30,7 +31,7 @@ export function UndoToast() {
               Gasto registrado: {activeUndo.label}
             </p>
             <p className="tabular-nums text-[11px] text-ink-muted">
-              Monto: {formatCurrency(activeUndo.amount)} · Expira en{" "}
+              Monto: {formatMoney(activeUndo.amount)} · Expira en{" "}
               {undoSecondsLeft}s
             </p>
           </div>

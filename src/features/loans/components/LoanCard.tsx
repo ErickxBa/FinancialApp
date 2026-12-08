@@ -3,7 +3,7 @@
 import { ArrowDownLeft, CalendarClock, User } from "lucide-react";
 import { Button } from "@/shared/components/ui/Button";
 import { Card } from "@/shared/components/ui/Card";
-import { formatCurrency } from "@/shared/utils/currency";
+import { usePrivacyMode } from "@/shared/hooks/usePrivacyMode";
 import { subtractCurrency } from "@/shared/utils/math";
 import {
   computeRepaymentProgressPercent,
@@ -54,6 +54,7 @@ export function LoanCard({
   sourceAccountName,
   onRepayClick,
 }: LoanCardProps) {
+  const { formatMoney } = usePrivacyMode();
   const recovered = subtractCurrency(loan.principalAmount, loan.remainingBalance);
   const progressPct = computeRepaymentProgressPercent(
     loan.principalAmount,
@@ -89,7 +90,7 @@ export function LoanCard({
         <div>
           <p className="text-[11px] text-ink-muted">Monto prestado</p>
           <p className="tabular-nums text-base font-bold text-ink">
-            {formatCurrency(loan.principalAmount)}
+            {formatMoney(loan.principalAmount)}
           </p>
         </div>
         <div>
@@ -99,7 +100,7 @@ export function LoanCard({
               loan.remainingBalance > 0 ? "text-vault" : "text-growth"
             }`}
           >
-            {formatCurrency(loan.remainingBalance)}
+            {formatMoney(loan.remainingBalance)}
           </p>
         </div>
       </div>
@@ -108,7 +109,7 @@ export function LoanCard({
         <div className="mb-1.5 flex items-center justify-between text-xs">
           <span className="text-ink-muted">Recuperado</span>
           <span className="tabular-nums font-semibold text-ink">
-            {formatCurrency(recovered)} ({progressPct.toFixed(0)}%)
+            {formatMoney(recovered)} ({progressPct.toFixed(0)}%)
           </span>
         </div>
         <div className="h-2 w-full overflow-hidden rounded-full bg-canvas">

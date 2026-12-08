@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { Card } from "@/shared/components/ui/Card";
 import { Button } from "@/shared/components/ui/Button";
-import { formatCurrency } from "@/shared/utils/currency";
+import { usePrivacyMode } from "@/shared/hooks/usePrivacyMode";
 import { ACCOUNT_TYPE_LABELS, type Account, type AccountType } from "@/features/accounts/types";
 
 interface AccountCardProps {
@@ -72,6 +72,7 @@ export function AccountCard({
   onReconcile,
   onTransferFrom,
 }: AccountCardProps) {
+  const { formatMoney } = usePrivacyMode();
   const { badgeClass, balanceClass } = getAccountBadgeStyle(account.accountType);
 
   return (
@@ -99,15 +100,15 @@ export function AccountCard({
           Saldo actual
         </p>
         <p className={`tabular-nums mt-0.5 text-2xl font-bold ${balanceClass}`}>
-          {formatCurrency(account.balance)}
+          {formatMoney(account.balance)}
         </p>
         {account.accountType === "CHECKING" ? (
           <p className="tabular-nums mt-1 text-xs text-ink-muted">
-            Comisión interbancaria: {formatCurrency(account.interbankFee)}
+            Comisión interbancaria: {formatMoney(account.interbankFee)}
           </p>
         ) : (
           <p className="mt-1 text-xs text-growth">
-            Sin comisión interbancaria ($0.00)
+            Sin comisión interbancaria ({formatMoney(0)})
           </p>
         )}
       </div>
