@@ -10,7 +10,10 @@
 
 1. **Zero-Based Monthly Allocation (`$675.00` Reference Model):**
    - **Committed Fixed Outflows (`$85.00`):** Basic Utilities (`$60.00`), Digital Subscriptions (`$15.00` — Google, Spotify, Netflix), and Frozen Family Savings (`$10.00` at `0%` yield, excluded from operable cash).
-   - **Investment & Capital Growth (`$200.00`):** Liquid Emergency Reserve (`$80.00`) + Growth Assets (`$120.00`).
+   - **Flexible High-Yield Savings (`$100.00/month`):** Instant-access reserve liquidity (`FLEXIBLE_SAVINGS`), separated from daily spending.
+   - **Capital Investments (`$100.00/month`):** Project capital (`PROJECT_INVESTMENT` with ROI %) and refundable credit-building collateral (`CREDIT_COLLATERAL`).
+   - **Bank Loans Payable (`BANK_LOANS_PAYABLE`):** French (fixed installment) and German (constant principal + decreasing interest) amortization, DTI capacity (`<= 25%` safe, `25%-30%` warning, `> 30%` danger), and automatic deduction of active monthly installments from operable liquidity (`$390 - activeMonthlyBankInstallments`).
+   - **True Net Worth Equation:** `(liquidAccounts + flexibleSavings + frozenFamilySavings + projectInvestments + creditCollateral + personalLoansReceivable) - remainingBankDebtPrincipal`.
    - **Operable Monthly Liquidity (`$390.00`):** Essentials (`$265.00`) + Lifestyle & Leisure (`$125.00`).
 2. **Dynamic Daily Burn Rate Engine:**
    - Computes real-time `dailySafeLimit = remainingOperableBalance / remainingDaysInMonth` and `paceRatio` (% budget spent vs. % month elapsed) with health badges (`UNDER_PACE`, `ON_PACE`, `FAST_BURN`, `OVER_BUDGET`).

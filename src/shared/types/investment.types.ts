@@ -16,6 +16,20 @@ export const INSTRUMENT_TYPE_LABELS: Record<InstrumentType, string> = {
   CUSTOM: "Instrumento Personalizado",
 };
 
+export const INVESTMENT_CATEGORY_VALUES = [
+  "FIXED_TERM_DEPOSIT",
+  "PROJECT_INVESTMENT",
+  "CREDIT_COLLATERAL",
+] as const;
+
+export type InvestmentCategory = (typeof INVESTMENT_CATEGORY_VALUES)[number];
+
+export const INVESTMENT_CATEGORY_LABELS: Record<InvestmentCategory, string> = {
+  FIXED_TERM_DEPOSIT: "Inversión / Póliza tradicional",
+  PROJECT_INVESTMENT: "Proyecto / Negocio (ROI)",
+  CREDIT_COLLATERAL: "Garantía historial crediticio",
+};
+
 export const INVESTMENT_STATUS_VALUES = ["ACTIVE", "MATURED", "CLOSED"] as const;
 
 export type InvestmentStatus = (typeof INVESTMENT_STATUS_VALUES)[number];
@@ -29,9 +43,13 @@ export const INVESTMENT_STATUS_LABELS: Record<InvestmentStatus, string> = {
 export interface InvestmentFormInput {
   name: string;
   instrumentType: InstrumentType;
+  investmentCategory?: InvestmentCategory;
   accountId: string | null;
   principalInvested: number;
   annualYieldRate: number;
+  profitEarned?: number;
+  creditLimitGranted?: number | null;
+  isCollateralLocked?: boolean;
   startDate: string;
   maturityDate: string | null;
   status: InvestmentStatus;
@@ -44,8 +62,12 @@ export interface InvestmentInstrument {
   accountId: string | null;
   name: string;
   instrumentType: InstrumentType;
+  investmentCategory?: InvestmentCategory;
   principalInvested: number;
   annualYieldRate: number;
+  profitEarned?: number;
+  creditLimitGranted?: number | null;
+  isCollateralLocked?: boolean;
   startDate: string;
   maturityDate: string | null;
   projectedReturn: number;

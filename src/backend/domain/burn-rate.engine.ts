@@ -53,6 +53,7 @@ export function computeZeroBasedSummary(params: {
   transactions: readonly ExpenseSliceForBudget[];
   investmentTarget?: number;
   frozenTarget?: number;
+  activeMonthlyBankInstallments?: number;
 }): ZeroBasedSummary {
   const monthlyIncome = roundCurrency(
     params.monthlyIncome ?? DEFAULT_BUDGET_NUMBERS.monthlyIncome
@@ -99,11 +100,17 @@ export function computeZeroBasedSummary(params: {
         );
 
   const committedOutflows = addCurrency(fixedBudget, frozenBudget);
+  const bankInstallments = roundCurrency(
+    Math.max(0, params.activeMonthlyBankInstallments ?? 0)
+  );
   const operableBudgetBase = Math.max(
     0,
     subtractCurrency(
       monthlyIncome,
-      addCurrency(committedOutflows, investmentAllocation)
+      addCurrency(
+        addCurrency(committedOutflows, investmentAllocation),
+        bankInstallments
+      )
     )
   );
 

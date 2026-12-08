@@ -4,6 +4,7 @@ export const ACCOUNT_TYPE_VALUES = [
   "CHECKING",
   "CASH",
   "DIGITAL_WALLET",
+  "FLEXIBLE_SAVINGS",
   "FROZEN_SAVINGS",
   "INVESTMENT_VAULT",
 ] as const;
@@ -14,6 +15,7 @@ export const ACCOUNT_TYPE_LABELS: Record<AccountType, string> = {
   CHECKING: "Cuenta bancaria",
   CASH: "Efectivo",
   DIGITAL_WALLET: "Billetera digital",
+  FLEXIBLE_SAVINGS: "Ahorro flexible",
   FROZEN_SAVINGS: "Ahorro congelado",
   INVESTMENT_VAULT: "Bóveda de inversión",
 };

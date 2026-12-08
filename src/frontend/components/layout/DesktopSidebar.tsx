@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Building2,
   ChevronLeft,
   ChevronRight,
   FileBarChart2,
@@ -28,6 +29,7 @@ const NAV_ITEMS = [
   { href: "/accounts", label: "Cuentas", icon: Wallet },
   { href: "/investments", label: "Inversiones", icon: TrendingUp },
   { href: "/loans", label: "Préstamos", icon: HandCoins },
+  { href: "/bank-loans", label: "Créditos", icon: Building2 },
   { href: "/reports", label: "Reportes", icon: FileBarChart2 },
 ] as const;
 
