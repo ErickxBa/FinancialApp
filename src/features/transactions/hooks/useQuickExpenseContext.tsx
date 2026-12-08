@@ -36,10 +36,19 @@ import { roundCurrency } from "@/shared/utils/math";
 export const PREVIEW_ACCOUNTS_KEY = "financialapp_preview_accounts_v1";
 export const PREVIEW_TRANSACTIONS_KEY = "financialapp_preview_transactions_v1";
 
+export interface QuickExpensePrefill {
+  amount?: number;
+  notes?: string;
+}
+
 interface QuickExpenseContextValue {
   isModalOpen: boolean;
-  openModal: () => void;
+  prefill: QuickExpensePrefill | null;
+  openModal: (prefill?: QuickExpensePrefill) => void;
   closeModal: () => void;
+  isScannerOpen: boolean;
+  openScanner: () => void;
+  closeScanner: () => void;
   accounts: Account[];
   categories: BudgetCategory[];
   activeUndo: PendingUndoEntry | null;
@@ -111,6 +120,8 @@ export function QuickExpenseProvider({
   children: ReactNode;
 }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [prefill, setPrefill] = useState<QuickExpensePrefill | null>(null);
+  const [isScannerOpen, setIsScannerOpen] = useState(false);
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [categories, setCategories] = useState<BudgetCategory[]>([]);
   const [activeUndo, setActiveUndo] = useState<PendingUndoEntry | null>(null);
@@ -333,20 +344,38 @@ export function QuickExpenseProvider({
     setActiveUndo(null);
   }, [clearUndoTimers]);
 
-  const openModal = useCallback(() => {
-    void loadFormOptions();
-    setIsModalOpen(true);
-  }, [loadFormOptions]);
+  const openModal = useCallback(
+    (nextPrefill?: QuickExpensePrefill) => {
+      void loadFormOptions();
+      setPrefill(nextPrefill ?? null);
+      setIsModalOpen(true);
+    },
+    [loadFormOptions]
+  );
 
   const closeModal = useCallback(() => {
     setIsModalOpen(false);
+    setPrefill(null);
+  }, []);
+
+  const openScanner = useCallback(() => {
+    void loadFormOptions();
+    setIsScannerOpen(true);
+  }, [loadFormOptions]);
+
+  const closeScanner = useCallback(() => {
+    setIsScannerOpen(false);
   }, []);
 
   const value = useMemo<QuickExpenseContextValue>(
     () => ({
       isModalOpen,
+      prefill,
       openModal,
       closeModal,
+      isScannerOpen,
+      openScanner,
+      closeScanner,
       accounts,
       categories,
       activeUndo,
@@ -363,11 +392,15 @@ export function QuickExpenseProvider({
       activeUndo,
       categories,
       closeModal,
+      closeScanner,
       dismissUndo,
       executeUndo,
       isModalOpen,
+      isScannerOpen,
       notifyDataChanged,
       openModal,
+      openScanner,
+      prefill,
       refreshCounter,
       submitExpense,
       undoNotice,

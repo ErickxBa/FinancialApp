@@ -7,6 +7,7 @@ import {
   Flame,
   Lock,
   Plus,
+  ScanText,
   ShieldCheck,
   TrendingUp,
   Wallet,
@@ -16,6 +17,7 @@ import { Card } from "@/shared/components/ui/Card";
 import { formatCurrency } from "@/shared/utils/currency";
 import { clamp } from "@/shared/utils/math";
 import { useBudgetDashboard } from "@/features/budget/hooks/useBudgetDashboard";
+import { RecurringRemindersSection } from "@/features/budget/components/RecurringRemindersSection";
 import { useQuickExpense } from "@/features/transactions/hooks/useQuickExpenseContext";
 import { QuickShortcutsGrid } from "@/features/transactions/components/QuickShortcutsGrid";
 import type { BurnRateHealthStatus } from "@/features/budget/types";
@@ -43,7 +45,7 @@ export function BudgetDashboard({
   userId,
   supabaseConfigured,
 }: BudgetDashboardProps) {
-  const { openModal } = useQuickExpense();
+  const { openModal, openScanner } = useQuickExpense();
   const {
     loading,
     errorMessage,
@@ -79,9 +81,13 @@ export function BudgetDashboard({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Button variant="danger" onClick={openModal}>
+          <Button variant="danger" onClick={() => openModal()}>
             <Plus className="h-4 w-4" />
             Gasto rápido
+          </Button>
+          <Button variant="secondary" onClick={openScanner}>
+            <ScanText className="h-4 w-4 text-brand" />
+            Escanear recibo
           </Button>
           <Link
             href="/accounts"
@@ -275,6 +281,14 @@ export function BudgetDashboard({
         onTriggerShortcut={triggerShortcut}
         onCreateShortcut={createShortcut}
         onDeleteShortcut={deleteShortcut}
+      />
+
+      {/* Recurring Fixed Payment Reminders */}
+      <RecurringRemindersSection
+        userId={userId}
+        supabaseConfigured={supabaseConfigured}
+        categories={categories}
+        accounts={accounts}
       />
 
       {/* Category Progress & Recent Monthly Expenses */}

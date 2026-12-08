@@ -17,6 +17,7 @@ import {
   useQuickExpense,
 } from "@/features/transactions/hooks/useQuickExpenseContext";
 import { FastExpenseModal } from "@/features/transactions/components/FastExpenseModal";
+import { ReceiptScannerModal } from "@/features/transactions/components/ReceiptScannerModal";
 import { UndoToast } from "@/features/transactions/components/UndoToast";
 
 interface AuthGuardProps {
@@ -44,11 +45,12 @@ function AuthenticatedShell({
         userEmail={userEmail}
         onLockApp={onLockApp}
         onSignOut={onSignOut}
-        onQuickExpenseClick={openModal}
+        onQuickExpenseClick={() => openModal()}
       >
         {children}
       </AppShell>
       <FastExpenseModal />
+      <ReceiptScannerModal />
       <UndoToast />
     </>
   );

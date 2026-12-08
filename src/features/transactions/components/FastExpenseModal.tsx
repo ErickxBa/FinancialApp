@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { Receipt, X } from "lucide-react";
+import { Receipt, ScanText, X } from "lucide-react";
 import { Button } from "@/shared/components/ui/Button";
 import { Input } from "@/shared/components/ui/Input";
 import { formatCurrency } from "@/shared/utils/currency";
@@ -11,7 +11,9 @@ import { quickExpenseFormSchema } from "@/features/transactions/types";
 export function FastExpenseModal() {
   const {
     isModalOpen,
+    prefill,
     closeModal,
+    openScanner,
     accounts,
     categories,
     submitExpense,
@@ -43,14 +45,16 @@ export function FastExpenseModal() {
     if (!isModalOpen) {
       return;
     }
-    setAmountRaw("");
-    setNotes("");
+    setAmountRaw(
+      prefill?.amount !== undefined ? prefill.amount.toFixed(2) : ""
+    );
+    setNotes(prefill?.notes ?? "");
     setErrorMessage(null);
     setCategoryId(
       expenseCategories[0]?.id ?? categories[0]?.id ?? ""
     );
     setAccountId(selectableAccounts[0]?.id ?? "");
-  }, [isModalOpen, categories, accounts]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [isModalOpen, prefill, categories, accounts]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!isModalOpen) {
     return null;
@@ -200,13 +204,28 @@ export function FastExpenseModal() {
             placeholder="Ej. Almuerzo ejecutivo o farmacia"
           />
 
-          <div className="mt-2 flex items-center justify-end gap-2">
-            <Button variant="secondary" onClick={closeModal} disabled={submitting}>
-              Cancelar
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                closeModal();
+                openScanner();
+              }}
+              disabled={submitting}
+            >
+              <ScanText className="h-4 w-4 text-brand" />
+              Escanear recibo
             </Button>
-            <Button type="submit" variant="danger" disabled={submitting}>
-              {submitting ? "Registrando..." : "Registrar gasto"}
-            </Button>
+
+            <div className="flex items-center gap-2">
+              <Button variant="secondary" onClick={closeModal} disabled={submitting}>
+                Cancelar
+              </Button>
+              <Button type="submit" variant="danger" disabled={submitting}>
+                {submitting ? "Registrando..." : "Registrar gasto"}
+              </Button>
+            </div>
           </div>
         </form>
       </div>
