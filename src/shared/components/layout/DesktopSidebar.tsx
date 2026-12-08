@@ -25,7 +25,7 @@ interface DesktopSidebarProps {
 
 const NAV_ITEMS = [
   { href: "/", label: "Resumen", icon: LayoutDashboard, badge: null },
-  { href: "/#cuentas", label: "Cuentas", icon: Wallet, badge: "HU-02" },
+  { href: "/accounts", label: "Cuentas", icon: Wallet, badge: null },
   { href: "/#inversiones", label: "Inversiones", icon: TrendingUp, badge: "HU-04" },
   { href: "/#prestamos", label: "Préstamos", icon: HandCoins, badge: "HU-05" },
   { href: "/#reportes", label: "Reportes", icon: FileBarChart2, badge: "HU-07" },

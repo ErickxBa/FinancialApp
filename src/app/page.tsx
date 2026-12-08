@@ -1,4 +1,5 @@
-import { Lock, ShieldCheck, TrendingUp, Wallet } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Lock, ShieldCheck, TrendingUp, Wallet } from "lucide-react";
 import { AuthGuard } from "@/features/auth/components/AuthGuard";
 import type { AuthUserSummary } from "@/features/auth/types";
 import { Card } from "@/shared/components/ui/Card";
@@ -119,6 +120,24 @@ export default async function HomePage() {
             </p>
           </Card>
         </div>
+
+        <Card className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <h2 className="text-sm font-bold text-ink">
+              Mapeo multi-cuenta y conciliación real
+            </h2>
+            <p className="mt-1 text-xs text-ink-muted">
+              Administra tus cuentas bancarias, Deuna! y efectivo, ejecuta transferencias con control de comisión ($0.41) y cuadra saldos reales.
+            </p>
+          </div>
+          <Link
+            href="/accounts"
+            className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90 dark:text-slate-950"
+          >
+            <span>Gestionar cuentas</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </Card>
       </div>
     </AuthGuard>
   );

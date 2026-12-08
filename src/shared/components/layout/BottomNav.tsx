@@ -36,8 +36,11 @@ export function BottomNav({ onQuickExpenseClick }: BottomNavProps) {
         </Link>
 
         <Link
-          href="/#cuentas"
-          className="flex flex-col items-center gap-1 py-1 text-[11px] font-medium text-ink-muted hover:text-ink"
+          href="/accounts"
+          className={cn(
+            "flex flex-col items-center gap-1 py-1 text-[11px] font-medium",
+            pathname === "/accounts" ? "text-brand" : "text-ink-muted hover:text-ink"
+          )}
         >
           <Wallet className="h-5 w-5" />
           <span>Cuentas</span>
