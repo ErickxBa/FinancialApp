@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Lock, LogOut } from "lucide-react";
+import { Lock, LogOut, Plus } from "lucide-react";
 import { DesktopSidebar } from "@/shared/components/layout/DesktopSidebar";
 import { BottomNav } from "@/shared/components/layout/BottomNav";
 import { ThemeToggle } from "@/shared/components/layout/ThemeToggle";
@@ -45,6 +45,16 @@ export function AppShell({
           </div>
 
           <div className="flex items-center gap-2">
+            {onQuickExpenseClick ? (
+              <button
+                type="button"
+                onClick={onQuickExpenseClick}
+                className="hidden h-9 items-center gap-1.5 rounded-xl bg-danger px-3 text-xs font-semibold text-white transition-opacity hover:opacity-90 dark:text-slate-950 md:inline-flex"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                <span>Gasto rápido</span>
+              </button>
+            ) : null}
             <div className="md:hidden">
               <ThemeToggle compact />
             </div>

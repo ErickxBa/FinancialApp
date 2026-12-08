@@ -12,11 +12,46 @@ import {
 import { signOutUser } from "@/features/auth/services/authService";
 import type { AuthUserSummary, StoredPinRecord } from "@/features/auth/types";
 import { AppShell } from "@/shared/components/layout/AppShell";
+import {
+  QuickExpenseProvider,
+  useQuickExpense,
+} from "@/features/transactions/hooks/useQuickExpenseContext";
+import { FastExpenseModal } from "@/features/transactions/components/FastExpenseModal";
+import { UndoToast } from "@/features/transactions/components/UndoToast";
 
 interface AuthGuardProps {
   initialUser: AuthUserSummary | null;
   supabaseConfigured: boolean;
   children: ReactNode;
+}
+
+function AuthenticatedShell({
+  userEmail,
+  onLockApp,
+  onSignOut,
+  children,
+}: {
+  userEmail: string | null;
+  onLockApp: () => void;
+  onSignOut?: () => void;
+  children: ReactNode;
+}) {
+  const { openModal } = useQuickExpense();
+
+  return (
+    <>
+      <AppShell
+        userEmail={userEmail}
+        onLockApp={onLockApp}
+        onSignOut={onSignOut}
+        onQuickExpenseClick={openModal}
+      >
+        {children}
+      </AppShell>
+      <FastExpenseModal />
+      <UndoToast />
+    </>
+  );
 }
 
 export function AuthGuard({
@@ -100,12 +135,17 @@ export function AuthGuard({
   }
 
   return (
-    <AppShell
-      userEmail={user?.email ?? null}
-      onLockApp={handleLockApp}
-      onSignOut={supabaseConfigured ? handleSignOut : undefined}
+    <QuickExpenseProvider
+      userId={effectiveUserId}
+      supabaseConfigured={supabaseConfigured}
     >
-      {children}
-    </AppShell>
+      <AuthenticatedShell
+        userEmail={user?.email ?? null}
+        onLockApp={handleLockApp}
+        onSignOut={supabaseConfigured ? handleSignOut : undefined}
+      >
+        {children}
+      </AuthenticatedShell>
+    </QuickExpenseProvider>
   );
 }
