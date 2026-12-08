@@ -47,6 +47,37 @@ export function generatePinSalt(): string {
   return bytesToHex(bytes);
 }
 
+function fallbackIteratedHash(
+  pin: string,
+  saltHex: string,
+  userId: string
+): string {
+  const input = `${saltHex}:${userId}:${pin}`;
+  const state = new Uint32Array(8);
+  state[0] = 0x6a09e667;
+  state[1] = 0xbb67ae85;
+  state[2] = 0x3c6ef372;
+  state[3] = 0xa54ff53a;
+  state[4] = 0x510e527f;
+  state[5] = 0x9b05688c;
+  state[6] = 0x1f83d9ab;
+  state[7] = 0x5be0cd19;
+
+  for (let round = 0; round < 2048; round++) {
+    for (let i = 0; i < input.length; i++) {
+      const idx = (i + round) & 7;
+      const code = input.charCodeAt(i);
+      state[idx] = Math.imul(state[idx] ^ code ^ (round + 1), 0x01000193) >>> 0;
+      state[(idx + 1) & 7] =
+        (state[(idx + 1) & 7] + ((state[idx] << 7) | (state[idx] >>> 25))) >>> 0;
+    }
+  }
+
+  return Array.from(state)
+    .map((word) => word.toString(16).padStart(8, "0"))
+    .join("");
+}
+
 export async function hashQuickPin(
   pin: string,
   saltHex: string,
@@ -59,8 +90,13 @@ export async function hashQuickPin(
     throw new Error("El identificador de usuario es obligatorio.");
   }
 
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle) {
+    return fallbackIteratedHash(pin, saltHex, userId);
+  }
+
   const encoder = new TextEncoder();
-  const keyMaterial = await globalThis.crypto.subtle.importKey(
+  const keyMaterial = await subtle.importKey(
     "raw",
     encoder.encode(`${userId}:${pin}`),
     { name: "PBKDF2" },
@@ -69,7 +105,7 @@ export async function hashQuickPin(
   );
 
   const saltBytes = hexToBytes(saltHex);
-  const derivedBits = await globalThis.crypto.subtle.deriveBits(
+  const derivedBits = await subtle.deriveBits(
     {
       name: "PBKDF2",
       salt: saltBytes.buffer as ArrayBuffer,
