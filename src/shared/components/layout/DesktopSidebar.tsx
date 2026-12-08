@@ -27,7 +27,7 @@ const NAV_ITEMS = [
   { href: "/", label: "Resumen", icon: LayoutDashboard, badge: null },
   { href: "/accounts", label: "Cuentas", icon: Wallet, badge: null },
   { href: "/investments", label: "Inversiones", icon: TrendingUp, badge: null },
-  { href: "/#prestamos", label: "Préstamos", icon: HandCoins, badge: "HU-05" },
+  { href: "/loans", label: "Préstamos", icon: HandCoins, badge: null },
   { href: "/#reportes", label: "Reportes", icon: FileBarChart2, badge: "HU-07" },
 ] as const;
 
