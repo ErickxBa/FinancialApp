@@ -59,8 +59,13 @@ export function BottomNav({ onQuickExpenseClick }: BottomNavProps) {
         </div>
 
         <Link
-          href="/#inversiones"
-          className="flex flex-col items-center gap-1 py-1 text-[11px] font-medium text-ink-muted hover:text-ink"
+          href="/investments"
+          className={cn(
+            "flex flex-col items-center gap-1 py-1 text-[11px] font-medium",
+            pathname === "/investments"
+              ? "text-brand"
+              : "text-ink-muted hover:text-ink"
+          )}
         >
           <TrendingUp className="h-5 w-5" />
           <span>Inversión</span>
