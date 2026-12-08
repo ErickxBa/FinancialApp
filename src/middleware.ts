@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { updateSession } from "@/shared/lib/supabase/middleware";
+import { updateSession } from "@backend/repositories/supabase.middleware";
 
 export async function middleware(request: NextRequest) {
   return updateSession(request);

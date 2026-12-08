@@ -10,6 +10,9 @@ const config: Config = {
   testEnvironment: "jest-environment-jsdom",
   setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
   moduleNameMapper: {
+    "^@frontend/(.*)$": "<rootDir>/src/frontend/$1",
+    "^@backend/(.*)$": "<rootDir>/src/backend/$1",
+    "^@shared/(.*)$": "<rootDir>/src/shared/$1",
     "^@/(.*)$": "<rootDir>/src/$1",
   },
   testPathIgnorePatterns: ["<rootDir>/.next/", "<rootDir>/node_modules/"],

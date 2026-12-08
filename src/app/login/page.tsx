@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import { LoginForm } from "@/features/auth/components/LoginForm";
-import { getSupabaseEnv } from "@/shared/lib/env";
-import { createSupabaseServerClient } from "@/shared/lib/supabase/server";
+import { getSupabaseEnv } from "@backend/config/env";
+import { createSupabaseServerClient } from "@backend/repositories/supabase.server";
+import { LoginForm } from "@frontend/features/auth/LoginForm";
 
 export const dynamic = "force-dynamic";
 

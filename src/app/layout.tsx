@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { ThemeProvider } from "@/shared/hooks/useTheme";
-import { PrivacyProvider } from "@/shared/hooks/usePrivacyMode";
-import { ServiceWorkerRegistrar } from "@/shared/components/pwa/ServiceWorkerRegistrar";
-import "./globals.css";
+import { ThemeProvider } from "@frontend/providers/ThemeProvider";
+import { PrivacyProvider } from "@frontend/providers/PrivacyProvider";
+import { ServiceWorkerRegistrar } from "@frontend/components/pwa/ServiceWorkerRegistrar";
+import "@frontend/styles/globals.css";
 
 export const metadata: Metadata = {
   title: "FinancialApp | Finanzas Personales y Crecimiento",

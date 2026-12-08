@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: 248 250 252;
+  --bg-surface: 255 255 255;
+  --border-surface: 226 232 240;
+  --text-ink: 15 23 42;
+  --text-muted: 100 116 139;
+  --brand-primary: 15 118 110;
+  --growth-accent: 5 150 105;
+  --vault-accent: 217 119 6;
+  --danger-accent: 225 29 72;
+}
+
+.dark {
+  --bg-canvas: 9 13 22;
+  --bg-surface: 17 24 39;
+  --border-surface: 31 41 55;
+  --text-ink: 248 250 252;
+  --text-muted: 148 163 184;
+  --brand-primary: 45 212 191;
+  --growth-accent: 52 211 153;
+  --vault-accent: 251 191 36;
+  --danger-accent: 251 113 133;
+}
+
+html,
+body {
+  background-color: rgb(var(--bg-canvas));
+  color: rgb(var(--text-ink));
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--border-surface)) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--border-surface));
+  border-radius: 9999px;
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .app-card {
+    @apply rounded-2xl border border-surface-border bg-surface p-5 shadow-sm transition-colors;
+  }
+
+  .app-card-vault {
+    @apply rounded-2xl border border-vault/40 bg-vault/5 p-5 shadow-sm transition-colors;
+  }
+
+  .app-card-alert {
+    @apply rounded-2xl border border-vault/40 bg-vault/10 p-5 shadow-sm transition-colors;
+  }
+
+  .btn-base {
+    @apply inline-flex items-center justify-center gap-2 font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn-base bg-brand text-white hover:opacity-90 focus-visible:ring-brand/40 dark:text-slate-950;
+  }
+
+  .btn-secondary {
+    @apply btn-base border border-surface-border bg-surface text-ink hover:bg-canvas focus-visible:ring-brand/30;
+  }
+
+  .btn-ghost {
+    @apply btn-base bg-transparent text-ink-muted hover:bg-surface-border/40 hover:text-ink focus-visible:ring-brand/30;
+  }
+
+  .btn-danger {
+    @apply btn-base bg-danger text-white hover:opacity-90 focus-visible:ring-danger/40 dark:text-slate-950;
+  }
+
+  .input-field {
+    @apply h-11 w-full rounded-xl border border-surface-border bg-canvas px-3.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 disabled:opacity-50;
+  }
+
+  .input-field-error {
+    @apply border-danger focus:border-danger focus:ring-danger/25;
+  }
+
+  .badge-status {
+    @apply inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-[11px] font-semibold;
+  }
+
+  .badge-brand {
+    @apply badge-status bg-brand/15 text-brand;
+  }
+
+  .badge-growth {
+    @apply badge-status bg-growth/15 text-growth;
+  }
+
+  .badge-vault {
+    @apply badge-status bg-vault/15 text-vault;
+  }
+
+  .badge-danger {
+    @apply badge-status bg-danger/15 text-danger;
+  }
+
+  .currency-value {
+    font-variant-numeric: tabular-nums;
+    @apply font-bold;
+  }
+
+  .modal-backdrop {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm;
+  }
+
+  .modal-panel {
+    @apply w-full max-w-md rounded-2xl border border-surface-border bg-surface p-6 shadow-xl;
+  }
+}

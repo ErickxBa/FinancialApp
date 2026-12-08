@@ -1,8 +1,8 @@
-import { AuthGuard } from "@/features/auth/components/AuthGuard";
-import type { AuthUserSummary } from "@/features/auth/types";
-import { InvestmentsWorkspace } from "@/features/investments/components/InvestmentsWorkspace";
-import { getSupabaseEnv } from "@/shared/lib/env";
-import { createSupabaseServerClient } from "@/shared/lib/supabase/server";
+import { getSupabaseEnv } from "@backend/config/env";
+import { createSupabaseServerClient } from "@backend/repositories/supabase.server";
+import { AuthGuard } from "@frontend/features/auth/AuthGuard";
+import { InvestmentsWorkspace } from "@frontend/features/investments/InvestmentsWorkspace";
+import type { AuthUserSummary } from "@shared/types";
 
 export const dynamic = "force-dynamic";
 

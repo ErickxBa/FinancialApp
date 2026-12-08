@@ -1,4 +1,4 @@
-import { roundCurrency } from "@/shared/utils/math";
+import { roundCurrency } from "@shared/utils/math";
 
 export interface FormatCurrencyOptions {
   currency?: string;
@@ -33,9 +33,10 @@ export function parseCurrencyInput(raw: string): number | null {
     return null;
   }
 
-  const normalized = sanitized.includes(",") && !sanitized.includes(".")
-    ? sanitized.replace(",", ".")
-    : sanitized.replace(/,/g, "");
+  const normalized =
+    sanitized.includes(",") && !sanitized.includes(".")
+      ? sanitized.replace(",", ".")
+      : sanitized.replace(/,/g, "");
 
   const parsed = Number(normalized);
   if (!Number.isFinite(parsed)) {
