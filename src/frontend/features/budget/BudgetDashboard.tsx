@@ -1,11 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import {
   Activity,
   ArrowRight,
   Flame,
   Lock,
+  Pencil,
   Plus,
   ScanText,
   ShieldCheck,
@@ -14,11 +16,13 @@ import {
 } from "lucide-react";
 import { Button } from "@frontend/components/ui/Button";
 import { Card } from "@frontend/components/ui/Card";
+import { EditCommitmentsModal } from "@frontend/features/budget/EditCommitmentsModal";
 import { RecurringRemindersSection } from "@frontend/features/budget/RecurringRemindersSection";
 import { QuickShortcutsGrid } from "@frontend/features/transactions/QuickShortcutsGrid";
 import { useBudgetDashboard } from "@frontend/hooks/useBudgetDashboard";
 import { usePrivacyMode } from "@frontend/providers/PrivacyProvider";
 import { useQuickExpense } from "@frontend/providers/QuickExpenseProvider";
+import { DEFAULT_BUDGET_NUMBERS } from "@shared/constants/finance.constants";
 import type { BurnRateHealthStatus } from "@shared/types";
 import { clamp } from "@shared/utils/math";
 
@@ -60,7 +64,25 @@ export function BudgetDashboard({
     triggerShortcut,
     createShortcut,
     deleteShortcut,
+    updateCommitments,
   } = useBudgetDashboard(userId, supabaseConfigured);
+
+  const [editCommitmentsOpen, setEditCommitmentsOpen] = useState(false);
+
+  const fixedCategories = categories.filter((c) => c.bucketType === "FIXED");
+  const utilitiesBudget =
+    fixedCategories.find((c) => c.name.toLowerCase().includes("servicio"))
+      ?.monthlyBudget ??
+    fixedCategories[0]?.monthlyBudget ??
+    DEFAULT_BUDGET_NUMBERS.utilitiesFixed;
+  const subscriptionsBudget =
+    fixedCategories.find((c) => c.name.toLowerCase().includes("suscrip"))
+      ?.monthlyBudget ??
+    fixedCategories[1]?.monthlyBudget ??
+    DEFAULT_BUDGET_NUMBERS.subscriptionsFixed;
+  const frozenBudget =
+    categories.find((c) => c.bucketType === "FROZEN")?.monthlyBudget ??
+    DEFAULT_BUDGET_NUMBERS.frozenFamily;
 
   const recentExpenses = transactions
     .filter((tx) => tx.transactionType === "EXPENSE")
@@ -180,14 +202,26 @@ export function BudgetDashboard({
             <span className="text-xs font-medium uppercase tracking-wide text-ink-muted">
               Compromisos y congelado
             </span>
-            <Lock className="h-4 w-4 text-vault" />
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setEditCommitmentsOpen(true)}
+                className="inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-semibold text-brand hover:bg-brand/10"
+                title="Editar servicios y suscripciones"
+              >
+                <Pencil className="h-3 w-3" />
+                Editar
+              </button>
+              <Lock className="h-4 w-4 text-vault" />
+            </div>
           </div>
           <p className="currency-value mt-2 text-2xl text-vault">
             {formatMoney(summary.committedOutflows)}
           </p>
           <p className="tabular-nums mt-1 text-xs text-ink-muted">
-            {formatMoney(60)} servicios + {formatMoney(15)} suscripciones +{" "}
-            {formatMoney(10)} familiar
+            {formatMoney(utilitiesBudget)} servicios +{" "}
+            {formatMoney(subscriptionsBudget)} suscripciones +{" "}
+            {formatMoney(frozenBudget)} familiar
           </p>
         </Card>
       </div>
@@ -370,6 +404,19 @@ export function BudgetDashboard({
           )}
         </Card>
       </div>
+
+      {editCommitmentsOpen ? (
+        <EditCommitmentsModal
+          userId={userId}
+          monthlyIncome={summary.monthlyIncome}
+          investmentAllocation={summary.investmentAllocation}
+          frozenFamilyAmount={frozenBudget}
+          initialUtilities={utilitiesBudget}
+          initialSubscriptions={subscriptionsBudget}
+          onClose={() => setEditCommitmentsOpen(false)}
+          onSave={updateCommitments}
+        />
+      ) : null}
     </div>
   );
 }

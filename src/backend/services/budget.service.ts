@@ -47,4 +47,15 @@ export const budgetService = {
       shortcuts,
     };
   },
+
+  async updateCommitments(
+    utilitiesAmount: number,
+    subscriptionsAmount: number
+  ): Promise<{ categories: BudgetCategory[] }> {
+    const categories = await budgetRepository.updateFixedCommitments(
+      utilitiesAmount,
+      subscriptionsAmount
+    );
+    return { categories };
+  },
 };

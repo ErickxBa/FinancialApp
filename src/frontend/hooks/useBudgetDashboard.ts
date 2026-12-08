@@ -255,6 +255,45 @@ export function useBudgetDashboard(
     [loadDashboard, shortcuts, supabaseConfigured]
   );
 
+  const handleUpdateCommitments = useCallback(
+    async (utilitiesAmount: number, subscriptionsAmount: number) => {
+      if (!supabaseConfigured) {
+        const nextCategories = categories.map((cat) => {
+          if (cat.bucketType !== "FIXED") {
+            return cat;
+          }
+          if (cat.name.toLowerCase().includes("servicio")) {
+            return { ...cat, monthlyBudget: utilitiesAmount };
+          }
+          if (cat.name.toLowerCase().includes("suscrip")) {
+            return { ...cat, monthlyBudget: subscriptionsAmount };
+          }
+          return cat;
+        });
+        setCategories(nextCategories);
+        window.localStorage.setItem(
+          "financialapp_preview_categories",
+          JSON.stringify(nextCategories)
+        );
+        return;
+      }
+
+      const data = await apiRequest<{ categories: BudgetCategory[] }>(
+        "/api/budget",
+        {
+          method: "PATCH",
+          body: JSON.stringify({
+            utilitiesAmount,
+            subscriptionsAmount,
+            confirmLiquidityImpact: true,
+          }),
+        }
+      );
+      setCategories(data.categories);
+    },
+    [categories, supabaseConfigured]
+  );
+
   return {
     loading,
     errorMessage,
@@ -268,5 +307,6 @@ export function useBudgetDashboard(
     triggerShortcut: handleTriggerShortcut,
     createShortcut: handleCreateShortcut,
     deleteShortcut: handleDeleteShortcut,
+    updateCommitments: handleUpdateCommitments,
   };
 }

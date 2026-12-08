@@ -17,3 +17,24 @@ export const categoryRowSchema = z.object({
   color: z.string(),
   is_system: z.boolean(),
 });
+
+export const updateCommitmentsSchema = z.object({
+  utilitiesAmount: z.coerce
+    .number({ invalid_type_error: "Ingresa un monto válido para servicios." })
+    .min(0, "El monto de servicios no puede ser negativo.")
+    .max(99999, "El monto supera el límite permitido."),
+  subscriptionsAmount: z.coerce
+    .number({
+      invalid_type_error: "Ingresa un monto válido para suscripciones.",
+    })
+    .min(0, "El monto de suscripciones no puede ser negativo.")
+    .max(99999, "El monto supera el límite permitido."),
+  confirmLiquidityImpact: z.literal(true, {
+    errorMap: () => ({
+      message:
+        "Debes confirmar que el cambio ajusta tu liquidez operable diaria.",
+    }),
+  }),
+});
+
+export type UpdateCommitmentsInput = z.infer<typeof updateCommitmentsSchema>;
